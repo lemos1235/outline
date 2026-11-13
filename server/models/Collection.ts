@@ -53,7 +53,7 @@ import type {
 import { CollectionPermission, NavigationNodeType } from "@shared/types";
 import { UrlHelper } from "@shared/utils/UrlHelper";
 import { sortNavigationNodes } from "@shared/utils/collections";
-import slugify from "@shared/utils/slugify";
+import slugify from "@server/utils/slugify";
 import {
   CollectionValidation,
   DeprecationValidation,
@@ -984,7 +984,7 @@ class Collection extends ParanoidModel<
         attributes: ["id"],
         where: { id: this.id },
         transaction,
-        lock: transaction.LOCK.UPDATE,
+        lock: transaction.LOCK.NO_KEY_UPDATE,
         rejectOnEmpty: true,
       });
     }
